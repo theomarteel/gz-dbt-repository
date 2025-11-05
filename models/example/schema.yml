@@ -1,21 +1,24 @@
 
+
+
+
 version: 2
 
-models:
-    - name: my_first_dbt_model
-      description: "A starter dbt model"
-      columns:
-          - name: id
-            description: "The primary key for this table"
-            tests:
-                - unique
-                - not_null
+sources:
+  - name: raw  # alias simple de la source
+    description: "Données brutes provenant du projet BigQuery"
+    schema: gz_raw_data  # nom réel de ton dataset BigQuery
 
-    - name: my_second_dbt_model
-      description: "A starter dbt model"
-      columns:
-          - name: id
-            description: "The primary key for this table"
-            tests:
-                - unique
-                - not_null
+    tables:
+      - name: sales
+        description: "Table brute contenant les ventes"
+        identifier: raw_gz_sales  # nom réel de la table dans BigQuery
+
+      - name: product
+        description: "Table brute contenant les produits"
+        identifier: raw_gz_product  # nom réel de la table dans BigQuery
+
+      - name: ship
+        description: "Table brute contenant les navires"
+        identifier: raw_gz_ship  # nom réel de la table dans BigQuery
+
